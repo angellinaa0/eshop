@@ -1,0 +1,2 @@
+<?php
+try { $user=new User(Cleaner::str($_POST['login']??''),(string)($_POST['password']??''),Cleaner::str($_POST['email']??'')); if(!$user->login||strlen($user->password)<6||!filter_var($user->email,FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Укажите логин, корректный email и пароль минимум из 6 символов.'); Eshop::userAdd($user); echo '<p>Администратор создан.</p><a href="' . htmlspecialchars(app_url('admin'), ENT_QUOTES, 'UTF-8') . '">Назад</a>'; } catch(Throwable $e) { echo 'Не удалось создать пользователя: '.htmlspecialchars($e->getMessage()); }

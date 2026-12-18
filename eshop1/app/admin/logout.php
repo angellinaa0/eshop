@@ -1,0 +1,1 @@
+<?php Eshop::logOut(); header('Location: ' . app_url('enter')); exit; ?>

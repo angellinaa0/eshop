@@ -1,0 +1,2 @@
+<?php
+try { $book=new Book(Cleaner::str($_POST['title']??''),Cleaner::str($_POST['author']??''),(float)($_POST['price']??0),Cleaner::uint($_POST['pubyear']??0)); if(!$book->title||!$book->author||$book->price<=0||$book->pubyear<1) throw new RuntimeException('Проверьте заполнение полей.'); Eshop::addItemToCatalog($book); header('Location: ' . app_url('admin/add_item_to_catalog')); exit; } catch(Throwable $e) { echo 'Не удалось добавить товар: '.htmlspecialchars($e->getMessage()); }

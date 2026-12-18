@@ -1,0 +1,1 @@
+<h1>Вход в админку</h1><p>Вернуться в <a href="<?= app_url('catalog') ?>">каталог</a></p><form action="<?= app_url('login') ?>" method="post"><div><label>Логин:</label><input type="text" name="login" required></div><div><label>Пароль:</label><input type="password" name="password" required></div><div><input type="submit" value="Войти"></div></form>
